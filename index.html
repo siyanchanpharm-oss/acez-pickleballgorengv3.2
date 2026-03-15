@@ -1,0 +1,19 @@
+<div class="card">
+    <h3>Data Recovery</h3>
+    <button onclick="dumpArchiveData()" style="width:100%; background:#333; color:white; padding:10px; border-radius:8px;">SHOW RAW ARCHIVE DATA</button>
+    <div id="recoveryZone" style="margin-top:10px; font-family:monospace; font-size:10px; white-space:pre-wrap; background:#eee; padding:5px; display:none;"></div>
+</div>
+
+<script>
+function dumpArchiveData() {
+    const keys = ['acez_final_v100', 'acez_sync_stable_v1', 'acez_final_app_v1', 'acez_local_final_v1'];
+    let output = "";
+    keys.forEach(k => {
+        const data = localStorage.getItem(k);
+        if(data) output += `--- VERSION: ${k} ---\n${data}\n\n`;
+    });
+    const zone = document.getElementById('recoveryZone');
+    zone.innerText = output || "No data found in local storage.";
+    zone.style.display = 'block';
+}
+</script>
